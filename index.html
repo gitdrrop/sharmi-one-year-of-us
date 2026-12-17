@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sharmi, one year of us 💌</title>
+<meta name="claude:search" content="A romantic first-anniversary page with a live counter of time together since December 17, 2025, a tap-to-open love letter, twelve tappable reasons cards and floating hearts. Looks soft rose and cream with a dark mode. Similar to a digital anniversary card or love letter website.">
+<style>
+:root{--bg:#fff5f6;--card:#ffffff;--ink:#4a1f2b;--soft:#9a5b6b;--accent:#e2456a;--accent2:#ff8fa8;--line:#f6cdd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0f15;--card:#2a1620;--ink:#ffe6ec;--soft:#d79bab;--accent:#ff6b8e;--accent2:#ff9db4;--line:#47242f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d0f15;--card:#2a1620;--ink:#ffe6ec;--soft:#d79bab;--accent:#ff6b8e;--accent2:#ff9db4;--line:#47242f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-40px;color:var(--accent2);opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:48px 20px 64px}
+.hero{text-align:center;padding:32px 0 24px}
+.hero .small{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--soft)}
+h1{font-size:clamp(2.4rem,10vw,3.8rem);margin:.2em 0;line-height:1.1}
+h1 em{color:var(--accent);font-style:italic}
+.date{color:var(--soft);font-style:italic}
+.msg{display:inline-block;margin:18px auto 6px;padding:14px 22px;background:var(--card);border:2px dashed var(--accent2);border-radius:22px;font-size:clamp(1.05rem,4.6vw,1.35rem);color:var(--accent);transform:rotate(-2deg);animation:pop .9s cubic-bezier(.2,1.6,.4,1) both,sway 4s ease-in-out 1s infinite;box-shadow:0 10px 26px rgba(226,69,106,.18)}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+@keyframes sway{50%{transform:rotate(2deg)}}
+.tap{color:var(--soft);font-style:italic;min-height:1.6em}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 8px}
+.counter div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 4px;text-align:center}
+.counter b{display:block;font-size:1.7rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.counter small{color:var(--soft);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em}
+.cap{text-align:center;color:var(--soft);font-size:.9rem;margin-bottom:36px}
+h2{text-align:center;font-weight:normal;font-size:1.5rem;margin:40px 0 14px}
+button{font:inherit;cursor:pointer}
+.btn{display:block;margin:0 auto;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:1.05rem;box-shadow:0 8px 24px rgba(226,69,106,.3)}
+.btn:active{transform:scale(.97)}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 24px;max-height:0;overflow:hidden;opacity:0;transition:max-height .9s ease,opacity .6s ease,padding .6s ease,margin .6s;margin-top:0}
+.letter.open{max-height:1400px;opacity:1;padding:26px 24px;margin-top:20px}
+.letter p{margin:0 0 1em}
+.sig{text-align:right;color:var(--accent);font-style:italic;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;min-height:96px;color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .2s}
+.card:active{transform:scale(.97)}
+.card .m{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
+.card .t{font-size:.95rem}
+.card.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+.card.on .m{color:#ffe9ee}
+.final{text-align:center;margin-top:44px}
+.final .big{font-size:2.6rem;display:block;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.note{text-align:center;color:var(--soft);font-size:.85rem;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.hearts span,.final .big{animation:none}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+  <section class="hero">
+    <div class="small">Happy Anniversary, Sharmi</div>
+    <div class="msg">Happy one year of us sharmiii 💌🫀😙</div>
+    <h1>One year<br>of <em>us</em></h1>
+    <div class="date">December 17, 2025 → today</div>
+    <div class="counter" aria-live="off">
+      <div><b id="d">0</b><small>days</small></div>
+      <div><b id="h">0</b><small>hours</small></div>
+      <div><b id="m">0</b><small>mins</small></div>
+      <div><b id="s">0</b><small>secs</small></div>
+    </div>
+    <div class="cap">and I’d happily count every single one again</div>
+  </section>
+
+  <button class="btn" id="open">Open my letter 💌</button>
+  <div class="letter" id="letter">
+    <p>My Sharmi,</p>
+    <p>A year ago I had no idea how much one person could change my days. You turned ordinary moments into my favorite ones. Your laugh, your voice, the way you make everything feel lighter.</p>
+    <p>Thank you for your patience on my bad days, your joy on the good ones, and for choosing me, again and again. Every memory with you is one I’d keep forever.</p>
+    <p>I don’t know exactly what the next year holds, but I know I want to spend it with you.</p>
+    <p class="sig">Forever yours ❤️</p>
+  </div>
+
+  <h2>12 months, 12 reasons</h2>
+  <div class="grid" id="grid"></div>
+  <div class="note">tap each one</div>
+
+  <div class="final">
+    <button class="big" id="heart" aria-label="Tap the heart" style="background:none;border:0;padding:0;margin:0 auto">🫀</button>
+    <p>Here’s to us, Sharmi, and to everything still ahead.</p>
+    <p class="tap" id="tap">tap the heart 💌</p>
+  </div>
+</main>
+<script>
+(function(){
+  var start=new Date(2025,11,17,0,0,0);
+  function pad(n){return String(n)}
+  function tick(){
+    var diff=Math.max(0,Date.now()-start.getTime());
+    var s=Math.floor(diff/1000);
+    document.getElementById('d').textContent=pad(Math.floor(s/86400));
+    document.getElementById('h').textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById('m').textContent=pad(Math.floor(s%3600/60));
+    document.getElementById('s').textContent=pad(s%60);
+  }
+  tick();setInterval(tick,1000);
+
+  var reasons=[
+    ["Month 1","Your smile makes my whole day"],
+    ["Month 2","You make me feel at home"],
+    ["Month 3","The way you laugh at my silly jokes"],
+    ["Month 4","You believe in me"],
+    ["Month 5","Your kindness, always"],
+    ["Month 6","Halfway to forever"],
+    ["Month 7","You listen like no one else"],
+    ["Month 8","Every little moment with you"],
+    ["Month 9","You make hard days easier"],
+    ["Month 10","Your hugs fix everything"],
+    ["Month 11","I love who I am with you"],
+    ["Month 12","Because it’s you, always you"]
+  ];
+  var grid=document.getElementById('grid');
+  reasons.forEach(function(r){
+    var b=document.createElement('button');
+    b.className='card';
+    b.innerHTML='<span class="m">'+r[0]+'</span><span class="t">💗</span>';
+    var on=false;
+    b.addEventListener('click',function(){
+      on=!on;b.classList.toggle('on',on);
+      b.querySelector('.t').textContent=on?r[1]:'💗';
+    });
+    grid.appendChild(b);
+  });
+
+  var btn=document.getElementById('open'),letter=document.getElementById('letter');
+  btn.addEventListener('click',function(){
+    var o=letter.classList.toggle('open');
+    btn.textContent=o?'Close letter':'Open my letter 💌';
+    if(o){burst();setTimeout(function(){letter.scrollIntoView({behavior:'smooth',block:'center'})},200)}
+  });
+
+  var hc=document.getElementById('hearts');
+  function heart(fast){
+    var s=document.createElement('span');
+    s.textContent=['❤','💗','💕','♥'][Math.floor(Math.random()*4)];
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(12+Math.random()*22)+'px';
+    s.style.animationDuration=(fast?4+Math.random()*3:9+Math.random()*8)+'s';
+    hc.appendChild(s);
+    setTimeout(function(){s.remove()},17000);
+  }
+  function burst(){for(var i=0;i<18;i++)setTimeout(function(){heart(true)},i*70)}
+  setInterval(function(){heart(false)},900);
+  var taps=0;
+  document.getElementById('heart').addEventListener('click',function(){
+    taps++;burst();if(taps>1)burst();
+    document.getElementById('tap').textContent=taps<3?'Happy one year of us sharmiii 💌🫀😙':'I love you, Sharmi ❤️ ('+taps+' taps and counting)';
+  });
+  burst();
+})();
+</script>
+</body>
+</html>
